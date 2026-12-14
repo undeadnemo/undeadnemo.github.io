@@ -38,7 +38,7 @@ button {background:#2879d9;border:0;border-radius:6px;font:inherit;color:white;p
  try {
    const raw = Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='), c => c.charCodeAt(0));
    const key = await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-   const res = await fetch('./demo-67167f9604145700.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
+   const res = await fetch('./demo-2958fdd0e08d5fb4.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
    if (!res.ok) throw new Error('load');
    const body = new Uint8Array(await res.arrayBuffer());
    const gz = await crypto.subtle.decrypt({name:'AES-GCM',iv:body.slice(0,12)},key,body.subarray(12));
